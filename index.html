@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7fa">
+<title>CIN Checker — Validate CINs & LLPINs</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="wrap nav"><a class="brand" href="#" aria-label="CIN Checker home"><span class="logo" aria-hidden="true">✓</span><span>CIN<span class="brand-accent">checker</span></span></a><div class="navright"><span class="local"><span class="dot"></span> Local + optional online lookup</span><a href="#guide">Format guide <span aria-hidden="true">↘</span></a></div></div></header>
+<main class="wrap">
+<section class="intro"><div class="eyebrow"><span></span> INDIAN BUSINESS IDENTIFIERS</div><h1>Understand every<br class="mobile-break"> company ID.</h1><p>Validate CINs and LLPINs, find registered names, and decode company details in one place.</p></section>
+<div class="workspace">
+<section class="panel input-panel" aria-labelledby="input-title">
+<div class="panel-heading"><div><h2 id="input-title">Check identifiers</h2><p>Paste one CIN or LLPIN per line.</p></div><button class="ghost example" id="example" type="button">Load examples <span aria-hidden="true">↗</span></button></div>
+<label class="sr-only" for="identifiers">CINs or LLPINs, one per line</label>
+<textarea id="identifiers" placeholder="L17110MH1973PLC019786&#10;U74999TN2014OPC098340&#10;AAA-1234" rows="8" autocapitalize="characters" autocomplete="off" spellcheck="false"></textarea>
+<div class="input-meta"><span id="count">0 identifiers</span><span>Up to 5,000 per batch</span></div>
+<div class="notice" id="message" role="status" hidden></div>
+<div class="registry-control"><div class="registry-title"><strong>Company name lookup</strong><span class="source-pill" id="mode-label">Sample records</span></div><p>Search public LEI records online, import MCA master-data files, or connect a live API.</p><div class="registry-actions"><label class="ghost upload" for="registry-files">Import CSV files</label><input id="registry-files" type="file" accept=".csv,text/csv" multiple class="sr-only"><a class="data-link" href="https://mcacdm.nic.in/company-master-details" target="_blank" rel="noopener">Get MCA data ↗</a></div><span id="file-info" class="file-info" aria-live="polite">5 sourced examples included.</span></div><div class="actions"><button class="primary" id="validate" type="button"><span aria-hidden="true">✓</span> Check identifiers <span class="shortcut">Ctrl + Enter</span></button><button class="ghost clear" id="clear" type="button">Clear</button></div>
+</section>
+<aside class="panel guide" id="guide" aria-labelledby="guide-title">
+<div class="guide-top"><span class="guide-icon" aria-hidden="true">i</span><h2 id="guide-title">What’s in an ID?</h2></div>
+<p>Every CIN contains six parts. Here’s how to read one.</p>
+<div class="code-sample" aria-label="L 17110 MH 1973 PLC 019786"><span>L</span><span>17110</span><span>MH</span><span>1973</span><span>PLC</span><span>019786</span></div>
+<dl class="legend"><div><dt><b>L</b> Listing</dt><dd>Listed (L) or unlisted (U)</dd></div><div><dt><b>17110</b> Industry</dt><dd>5-digit industry code</dd></div><div><dt><b>MH</b> State</dt><dd>Maharashtra</dd></div><div><dt><b>1973</b> Year</dt><dd>Incorporation year</dd></div><div><dt><b>PLC</b> Type</dt><dd>Public limited company</dd></div><div><dt><b>019786</b> Registration</dt><dd>6-digit ROC number</dd></div></dl>
+<div class="llp-tip"><strong>LLPIN <code>AAA-1234</code></strong><p>A separate ID for limited liability partnerships. State and year are not encoded; listing does not apply.</p></div>
+</aside>
+</div>
+<section id="results" class="results" aria-labelledby="results-title">
+<div class="results-header"><div><h2 id="results-title">Results</h2><p id="result-subtitle">Your checked identifiers and company names will appear here.</p></div><div class="result-actions"><button id="gleif" class="ghost" type="button" hidden>Find names online</button><button id="live" class="ghost" type="button" hidden>Live lookup</button><button id="export" class="ghost" type="button" hidden>↓ Export CSV</button></div></div>
+<div id="empty" class="panel empty"><div class="empty-icon" aria-hidden="true"><span>✓</span></div><h3>Ready when you are</h3><p>Paste your identifiers above or try the examples to see how the checker works.</p></div>
+<div id="result-content" hidden>
+<div class="stats" aria-live="polite"><div class="stat"><span>Total checked</span><strong id="total">0</strong></div><div class="stat valid-stat"><span>✓ Valid format</span><strong id="valid-total">0</strong></div><div class="stat invalid-stat"><span>× Invalid</span><strong id="invalid-total">0</strong></div><div class="stat"><span>Names found</span><strong id="entity-total">0</strong></div></div>
+<div class="panel table-panel"><div class="toolbar"><div class="filters" role="group" aria-label="Filter results"><button class="filter active" data-filter="all" aria-pressed="true">All</button><button class="filter" data-filter="valid" aria-pressed="false">Valid</button><button class="filter" data-filter="invalid" aria-pressed="false">Invalid</button><button class="filter" data-filter="matched" aria-pressed="false">Names found</button></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search identifiers" aria-label="Search results"></label></div>
+<div id="rows" class="rows" aria-live="polite"></div><div class="pagination"><span id="page-info"></span><div><button class="ghost" id="prev" type="button">← Previous</button><button class="ghost" id="next" type="button">Next →</button></div></div></div>
+</div>
+</section>
+<div class="disclaimer"><span class="info-circle" aria-hidden="true">i</span><div><strong>Format and registration are separate.</strong><p>A valid format does not establish registration. Public LEI records cover only LEI holders. Public-source examples and imported files are snapshots; they are not live MCA registry checks. Confirm current official records through the <a target="_blank" rel="noopener noreferrer" href="https://www.mca.gov.in/">Ministry of Corporate Affairs</a>. <a href="https://www.mcacdm.nic.in/docs/metadata.pdf" target="_blank" rel="noopener noreferrer">CIN source</a> · <a href="https://www.mca.gov.in/content/dam/mca/pdf/Revised-Filing-Steps-and-FAQs-of-Form-3-LLP-20230607.pdf" target="_blank" rel="noopener noreferrer">LLPIN source</a>.</p></div></div>
+</main><footer class="wrap footer"><span>CINchecker</span><span>Local files stay in your browser · Live lookup is optional</span></footer>
+<script src="validator.js"></script><script src="registry.js"></script><script src="app.js"></script>
+</body></html>
+
+
+

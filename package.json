@@ -1,0 +1,1 @@
+{"name":"cin-checker","version":"2.0.0","private":true,"description":"CIN and LLPIN checker with sourced name lookup","scripts":{"start":"node server.js","test":"node test.js && node registry-test.js","build":"node build.js"}}

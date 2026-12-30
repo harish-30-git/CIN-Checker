@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('node:assert/strict');
+const v=require('./validator');
+let tests=0;
+function test(name,fn){fn();tests++;console.log('PASS '+name);}
+test('public company decoded',()=>{const r=v.check('L17110MH1973PLC019786');assert(r.valid);assert.equal(r.listing,'Listed');assert.equal(r.state,'Maharashtra');assert.equal(r.year,'1973');assert.equal(r.companyType,'Public limited company');assert.equal(r.registration,'019786');});
+test('private and OPC',()=>{assert(v.check(' U74140dl2020ptc123456 ').valid);assert.equal(v.check('U74999TN2014OPC098340').companyType,'One-person company');});
+test('LLPIN decoded without fabricated details',()=>{const r=v.check('aaa-1234');assert(r.valid);assert.equal(r.kind,'LLP');assert.equal(r.state,null);assert.equal(r.year,null);assert.equal(r.listing,null);});
+test('LLPIN missing hyphen',()=>{assert(v.check('AAA1234').errors.some(x=>x.includes('hyphen')));});
+test('wrong LLPIN characters',()=>{assert(!v.check('A1A-12X4').valid);assert.equal(v.check('A1A-12X4').errors.length,2);});
+test('length error and unknown',()=>{assert(!v.check('L17110MH1973PLC01978').valid);assert(!v.check('xyz').valid);assert(!v.check('').valid);});
+test('all CIN segment errors',()=>{const r=v.check('X12A45XX20A0XYZ12X456');assert.equal(r.errors.length,6);});
+test('future year',()=>{assert(!v.check('U74140DL2027PTC123456',1,2026).valid);assert(!v.check('U74140DL0000PTC123456',1,2026).valid);});
+test('listed private company rejected',()=>{assert(!v.check('L74140DL2020PTC123456').valid);});
+test('state and type aliases and codes',()=>{for(const s of Object.keys(v.states))assert(v.check('U74140'+s+'2020PTC123456').valid,s);for(const t of Object.keys(v.types))assert(v.check('U74140DL2020'+t+'123456').valid,t);});
+test('line numbers and duplicate preservation',()=>{const r=v.batch(' \r\nAAA-1234\r\n\nAAA-1234\rU74140DL2020PTC123456');assert.deepEqual(r.map(x=>x.line),[2,4,5]);assert.equal(r.length,3);});
+test('empty and whitespace',()=>{assert.deepEqual(v.batch('  \n\t\r\n'),[]);});
+test('batch limit',()=>{assert.equal(v.batch(Array(5000).fill('AAA-1234').join('\n')).length,5000);assert.throws(()=>v.batch(Array(5001).fill('AAA-1234').join('\n')),/5,000/);assert.throws(()=>v.batch('a'.repeat(1000001)),/1 million/);});
+test('CSV formula protection and quotes',()=>{const c=v.csv(v.batch('=1+1\nAAA-1234\nBAD"ID'));assert(c.includes("'=1+1"));assert(c.includes('BAD""ID'));assert(c.includes('Not encoded'));});
+console.log(tests+' tests passed');
